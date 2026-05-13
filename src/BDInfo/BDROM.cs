@@ -17,14 +17,14 @@
 // Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 //=============================================================================
 
+using BDInfo.IO;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Xml;
-
-using BDInfo.IO;
 
 namespace BDInfo
 {
@@ -340,7 +340,7 @@ namespace BDInfo
                             }
                         }
                     }
-                    streamFile.Scan(playlists, false);
+                    streamFile.Scan(playlists, true);
                 }
                 catch (Exception ex)
                 {
@@ -382,7 +382,7 @@ namespace BDInfo
                                 videoStream.BaseView = true;
                             else
                                 if (videoStream.StreamType == TSStreamType.AVC_VIDEO || videoStream.StreamType == TSStreamType.MVC_VIDEO)
-                                videoStream.BaseView = false;
+                                    videoStream.BaseView = false;
                         }
 
                     }
